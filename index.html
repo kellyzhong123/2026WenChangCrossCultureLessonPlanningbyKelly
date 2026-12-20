@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>文化只是入口｜臺北市文昌國小跨文化共備站</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Soft tinted surfaces for semantic contrast */
+      --surface-tint-blue: #eaf1f4;
+      --surface-tint-gold: #f5e6c4;
+      --surface-tint-pine: #e9f2ed;
+      --surface-tint-brick: #faece9;
+      --border-soft: #c8c4b8;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (Non-Latin TC listed first) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --shadow-tab: 0 1px 2px rgba(23, 24, 26, 0.08);
+      --badge-radius: 2px;
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+
+      /* Shared tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.18rem + 1.25vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+    button { cursor: pointer; }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page layout */
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Opening Dossier Header */
+    .masthead {
+      background: var(--background);
+      border-bottom: var(--section-rule);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .masthead-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .dossier-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.02em;
+    }
+    .masthead-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: var(--heading-tracking);
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .hero-title .accent-line {
+      color: var(--secondary);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: 0 0 var(--space-md);
+      line-height: 1.55;
+      max-width: 60ch;
+    }
+    .declaration-band {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .declaration-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .progression-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .prog-node {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: 0.25rem 0.65rem;
+      font-size: 0.92rem;
+    }
+    .prog-node.is-final {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Three Soul Questions */
+    .soul-questions {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .soul-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .soul-card.is-gold { border-left-color: var(--data-2); }
+    .soul-card.is-pine { border-left-color: var(--data-3); }
+    .soul-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .soul-card p {
+      margin: 0;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    /* Workshop Roadmap Strip */
+    .roadmap-strip {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .roadmap-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .roadmap-date {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+    .roadmap-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .roadmap-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Lightweight Jump Nav */
+    .step-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--background);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .step-nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .nav-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .nav-link.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .nav-badge {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--badge-radius);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .nav-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Narrative Step Sections */
+    .step-section {
+      margin-top: var(--space-2xl);
+      scroll-margin-top: 84px;
+    }
+    .step-header {
+      margin-bottom: var(--space-lg);
+    }
+    .step-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: var(--heading-tracking);
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .step-lede {
+      color: var(--secondary);
+      font-weight: 600;
+      margin: 0;
+      max-width: 65ch;
+    }
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: var(--space-xl) 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .sub-caption {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+      font-size: 0.95rem;
+    }
+
+    /* Cards & Grids */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .card-grid-auto {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .four-col {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Step 1: 7 Everyday Examples */
+    .example-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--data-1);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .example-card.is-selected {
+      background: var(--surface-tint-blue);
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 1px var(--secondary);
+    }
+    .example-card:nth-child(3n+2) { border-top-color: var(--data-2); }
+    .example-card:nth-child(3n+3) { border-top-color: var(--data-3); }
+    .example-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .tag-chip {
+      display: inline-block;
+      background: var(--surface-tint-gold);
+      color: var(--tertiary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .example-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: var(--space-xs) 0;
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+    .example-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-soft);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-accent {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+    .btn-accent:hover {
+      background: var(--primary);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.85rem;
+    }
+
+    /* Course vs Activity & 4-Layer Language */
+    .compare-box {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--card-border);
+    }
+    .compare-box.is-activity {
+      background: var(--surface-tint-brick);
+      border-left: 4px solid var(--data-4);
+    }
+    .compare-box.is-course {
+      background: var(--surface-tint-pine);
+      border-left: 4px solid var(--data-3);
+    }
+    .compare-box h4 {
+      margin: 0 0 var(--space-sm);
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .flow-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+    .flow-pill {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: 0.3rem 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .layer-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .layer-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .layer-card h4 {
+      margin: var(--space-xs) 0;
+      font-size: 1rem;
+    }
+    .layer-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Spiral SVG & Concept Schematics */
+    .visual-frame {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .visual-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .toggle-group {
+      display: inline-flex;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .toggle-btn {
+      min-height: 44px;
+      padding: 0.4rem 0.9rem;
+      border: none;
+      border-radius: var(--rounded);
+      background: transparent;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+    .toggle-btn.is-active {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-tab);
+    }
+
+    /* Checklist cards */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .check-item.is-checked {
+      background: var(--surface-tint-pine);
+      border-color: var(--positive);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th {
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Step 3 Interactive Builders */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .field-group {
+      margin-bottom: var(--space-md);
+    }
+    .field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+    }
+    .field-hint {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .input-ctrl, .select-ctrl, .textarea-ctrl {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--rounded);
+      padding: 0.65rem 0.85rem;
+      min-height: 44px;
+      line-height: 1.5;
+    }
+    .select-ctrl {
+      padding-right: 2.25rem;
+    }
+    .textarea-ctrl {
+      min-height: 92px;
+      resize: vertical;
+    }
+    .input-ctrl:focus, .select-ctrl:focus, .textarea-ctrl:focus {
+      border-color: var(--secondary);
+      outline: 3px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    /* Verb Explorer */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .filter-pill {
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .filter-pill.is-active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .verb-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .verb-btn {
+      min-height: 44px;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .verb-btn:hover {
+      background: var(--surface-tint-blue);
+      border-color: var(--secondary);
+    }
+    .verb-btn.is-picked {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Prompt Output Box */
+    .code-box {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      font-size: 0.92rem;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+    .formula-preview {
+      background: var(--surface-tint-blue);
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      font-weight: 600;
+      line-height: 1.65;
+      margin-top: var(--space-md);
+    }
+    .inline-status {
+      display: inline-block;
+      margin-left: var(--space-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--positive);
+    }
+
+    /* Step 4 External Slots & Co-prep Summary */
+    .slot-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .slot-row {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .slot-row .field-group {
+      flex: 1;
+      margin-bottom: 0;
+    }
+    .draft-preview {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      font-size: 0.92rem;
+      white-space: pre-wrap;
+      line-height: 1.7;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: var(--space-3xl);
+      padding: var(--space-xl) var(--space-lg);
+      border-top: var(--section-rule);
+      background: var(--surface-container);
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      text-align: center;
+    }
+    .footer-sources {
+      font-size: 0.86rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .footer-copy {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    /* Responsive container & page breakpoints */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .visual-split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      .masthead-grid,
+      .builder-grid,
+      .visual-split,
+      .two-col,
+      .three-col,
+      .four-col,
+      .roadmap-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .masthead { padding: var(--space-xl) var(--space-md) var(--space-lg); }
+      .page-shell { padding: var(--space-md) var(--space-md) var(--space-2xl); }
+      .slot-row { flex-direction: column; align-items: stretch; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Opening Masthead -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="dossier-bar">
+        <span class="dossier-pill">CO-PREP GUIDE</span>
+        <span class="dossier-meta">臺北市文昌國小國際教育工作小組 · 115 學年度概念為本自助共備站</span>
+      </div>
+
+      <div class="masthead-grid">
+        <div>
+          <h1 class="hero-title">
+            文化只是入口，而不是學習的終點
+            <span class="accent-line">從臺灣走向世界的跨文化共備站</span>
+          </h1>
+          <p class="standfirst">
+            國際教育不該只是遙遠的地圖。這是一份陪剛起步的老師依循 4 步驟，把日常教材轉化為跨域概念課程的隨身鷹架——不用等完美定稿，有雛形就先試跑。
+          </p>
+
+          <div class="declaration-band">
+            <span class="declaration-label">CORE DECLARATION · 跨文化教育四階歷程</span>
+            <p style="margin: 0;">真正的跨文化教育，不只是認識不同國家的文化特色，而是陪伴孩子與自己一起走過：</p>
+            <div class="progression-strip" aria-label="跨文化教育歷程">
+              <span class="prog-node">01 認識差異</span>
+              <span aria-hidden="true">→</span>
+              <span class="prog-node">02 理解差異</span>
+              <span aria-hidden="true">→</span>
+              <span class="prog-node">03 尊重差異</span>
+              <span aria-hidden="true">→</span>
+              <span class="prog-node is-final">04 反思自己</span>
+            </div>
+          </div>
+        </div>
+
+        <aside aria-label="三個靈魂提問">
+          <div class="soul-questions">
+            <div class="soul-card">
+              <span class="soul-num">QUESTION 01 · 破除理所當然</span>
+              <p>我們習以為常的事，對別人而言也是理所當然嗎？</p>
+            </div>
+            <div class="soul-card is-gold">
+              <span class="soul-num">QUESTION 02 · 檢視標籤偏見</span>
+              <p>與我們不同，就代表不正常嗎？</p>
+            </div>
+            <div class="soul-card is-pine">
+              <span class="soul-num">QUESTION 03 · 放下文化濾鏡</span>
+              <p>我們能不能暫時放下自己的文化濾鏡，從別人的角度重新看世界？</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 4-Stage Co-creation Roadmap -->
+      <div class="roadmap-strip" aria-label="文昌國小四階段共創工作坊地圖">
+        <div class="roadmap-item">
+          <div class="roadmap-date">09/11 · 定位</div>
+          <div class="roadmap-title">從教材找出國際教育的可能</div>
+          <p class="roadmap-desc">帶著原本教的單元進場，在生活題材中找到與世界對話的切入點。</p>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-date">10/02 · 對齊</div>
+          <div class="roadmap-title">從指標走向課程設計</div>
+          <p class="roadmap-desc">對齊國 E1–E12 實質內涵，運用公式與 AI 協作提煉跨域學習目標。</p>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-date">11/06 · 證據</div>
+          <div class="roadmap-title">從學習活動走向評量</div>
+          <p class="roadmap-desc">去素材化提煉核心概念，參照 OECD 羅盤與 GRASPS 設計表現任務。</p>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-date">12/04 · 實踐</div>
+          <div class="roadmap-title">從課程設計走進教室</div>
+          <p class="roadmap-desc">聚焦學生語言化評量與年段垂直銜接，先在課堂試跑並累積證據。</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Step Jump Navigation -->
+  <nav class="step-nav" aria-label="共備四步驟快捷導航">
+    <div class="step-nav-inner">
+      <div class="nav-links">
+        <a class="nav-link" href="#step-1"><span class="nav-badge">01</span> 文化覺察</a>
+        <a class="nav-link" href="#step-2"><span class="nav-badge">02</span> 提煉概念</a>
+        <a class="nav-link" href="#step-3"><span class="nav-badge">03</span> 寫出目標</a>
+        <a class="nav-link" href="#step-4"><span class="nav-badge">04</span> 試跑與協作</a>
+      </div>
+      <div class="nav-status" id="nav-progress-label">個人共備草稿：尚未選取起點</div>
+    </div>
+  </nav>
+
+  <main class="page-shell">
+
+    <!-- Quick Mindset Banner -->
+    <section class="aside-box" aria-label="給剛起步老師的減壓提醒">
+      <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+        <span class="dossier-pill">LOW-BARRIER START</span>
+        <span class="dossier-meta">臺中市先導教師社群 × 西屯「See and Turn」靈感借鏡</span>
+      </div>
+      <p style="margin: 0;">
+        <strong>不用一次設計一整學期的龐大課程：</strong>先開發 <strong>2 至 4 節「場域微課程」</strong>，從自己正在教的單元出發，實踐「看見差異與需求（See）→ 進而思考改變與行動（Turn）」。下方 4 個步驟可隨時在右側與文末自動組裝成你的個人共備草稿。
+      </p>
+    </section>
+
+    <!-- STEP 1 -->
+    <section id="step-1" class="step-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">STEP 01</span>
+        <span class="dossier-meta">文化覺察 · 從臺灣走向世界的日常入口</span>
+      </div>
+      <div class="step-header">
+        <h2 class="step-title">先看見生活裡的差異，再找領域共同語言</h2>
+        <p class="step-lede">不知從何切入嗎？從這 7 個貼近國小日常的原創入口挑一個，點選即可帶入你的共備草稿。</p>
+      </div>
+
+      <!-- 7 Everyday Entry Examples -->
+      <div class="card-grid-auto" id="examples-grid"></div>
+
+      <!-- Three Entry Strategies -->
+      <h3 class="sub-heading">三選一共備切入法</h3>
+      <p class="sub-caption">不同學科各有強項，沒有靈感時可依單元性質挑選其中一條路徑開始對話。</p>
+      <div class="three-col">
+        <div class="figure-card">
+          <span class="index-num">ENTRY A</span>
+          <h4 style="margin: var(--space-xs) 0;">在地行動 × 國際視野</h4>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--on-surface-variant);">從學生每天接觸的永續餐桌、在地美食或校園生活習慣出發，追問背後的跨國脈絡與選擇。</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">ENTRY B</span>
+          <h4 style="margin: var(--space-xs) 0;">大概念與兩難議題</h4>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--on-surface-variant);">引入沒有標準答案的真實張力，例如塑膠包裝的便利性 vs. 海洋減塑責任，培養思辨力。</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">ENTRY C</span>
+          <h4 style="margin: var(--space-xs) 0;">以終為始（Backward Design）</h4>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--on-surface-variant);">先想像孩子學完後要做出什麼真實表現（特展導覽、英語短片、倡議方案），再回推各科該教什麼。</p>
+        </div>
+      </div>
+
+      <!-- Course vs Activity -->
+      <h3 class="sub-heading">快篩對照：我們是在「辦活動」，還是在「做課程」？</h3>
+      <p class="sub-caption">體驗活動很吸睛，但唯有具備前後鷹架與反思歷程，才能真正長出跨文化理解。</p>
+      <div class="two-col">
+        <div class="compare-box is-activity">
+          <span class="index-num">CHECK · 一次性體驗活動</span>
+          <h4>單點體驗（如穿正式服裝吃西餐）</h4>
+          <p style="margin: 0; font-size: 0.92rem;">活動熱鬧有趣，但若缺少前導探究與課後反思，孩子往往只記得「好不好吃、好不好玩」，難以察覺禮儀背後的文化價值。</p>
+        </div>
+        <div class="compare-box is-course">
+          <span class="index-num">TARGET · 完整素養課程</span>
+          <h4>五段式學習歷程</h4>
+          <p style="margin: 0; font-size: 0.92rem;">從現有教材學習重點出發，串聯完整教學閉環：</p>
+          <div class="flow-chain" aria-label="完整課程流程">
+            <span class="flow-pill">學習目標</span>
+            <span aria-hidden="true">→</span>
+            <span class="flow-pill">前置學習</span>
+            <span aria-hidden="true">→</span>
+            <span class="flow-pill">教學歷程</span>
+            <span aria-hidden="true">→</span>
+            <span class="flow-pill">評量證據</span>
+            <span aria-hidden="true">→</span>
+            <span class="flow-pill">深度反思</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Layer Shared Language -->
+      <h3 class="sub-heading">四層次共同語言：讓跨領域對話在同一個頻道上</h3>
+      <p class="sub-caption">共備時常有人談願景、有人直接跳進點子。貼便利貼或發言前先標出層次，能立刻減少討論失焦。</p>
+      <div class="four-col">
+        <div class="layer-card">
+          <span class="layer-num">LAYER 01</span>
+          <h4>大方向</h4>
+          <p>願景與核心價值，如 SDGs、培育全球公民、尊重多元文化。</p>
+        </div>
+        <div class="layer-card">
+          <span class="layer-num">LAYER 02</span>
+          <h4>課程內容</h4>
+          <p>知識與概念載體，如西餐禮儀、飲食文化、高／低語境溝通差異。</p>
+        </div>
+        <div class="layer-card">
+          <span class="layer-num">LAYER 03</span>
+          <h4>教學活動</h4>
+          <p>課堂操作方法，如調查訪談、圖表比較、角色扮演與口語發表。</p>
+        </div>
+        <div class="layer-card">
+          <span class="layer-num">LAYER 04</span>
+          <h4>待釐清</h4>
+          <p>尚須對齊的疑問或工具界線，如 AI 協作分工、議題深度與排課週數。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section id="step-2" class="step-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">STEP 02</span>
+        <span class="dossier-meta">提煉概念 · 跨過溝通困境，不強化刻板印象</span>
+      </div>
+      <div class="step-header">
+        <h2 class="step-title">從「活動拼貼」升級為「跨情境概念理解」</h2>
+        <p class="step-lede">一旦交流國家變更、或特定數位工具無法使用，課程還能留下什麼？答案就是「核心概念」。</p>
+      </div>
+
+      <!-- Spiral Learning + 3 Axes + OECD Compass -->
+      <div class="visual-frame card-wrapper">
+        <div class="visual-split">
+          <div>
+            <span class="index-num">PEDAGOGICAL MODEL · 由內而外螺旋進程</span>
+            <h3 style="margin: var(--space-xs) 0 var(--space-sm); font-family: var(--font-headline);">國小國際教育的三層推展與三大主軸</h3>
+            <p style="font-size: 0.94rem; color: var(--on-surface-variant); margin-top: 0;">
+              國小階段從「自我感知」出發，經由「日常生活（家庭、學校、社區）」，再延伸至「探究方法」；並結合 <strong>OECD 學習羅盤</strong>，在知識、技能、態度之外納入<strong>價值觀</strong>，培養「創造新價值、調和張力與兩難、承擔責任」三大轉化素養。
+            </p>
+            <div style="display: grid; gap: var(--space-xs); margin-top: var(--space-md);">
+              <div class="figure-card" style="padding: var(--space-sm) var(--space-md);">
+                <strong>主軸一｜文化學習：</strong>理解異國與在地文化異同及形成背景
+              </div>
+              <div class="figure-card" style="padding: var(--space-sm) var(--space-md);">
+                <strong>主軸二｜永續發展／全球議題：</strong>關注全球資源、氣候變遷與在地永續行動
+              </div>
+              <div class="figure-card" style="padding: var(--space-sm) var(--space-md);">
+                <strong>主軸三｜全球關聯（含空間關聯）：</strong>探究經緯度、氣候地形如何形塑飲食、產業與跨國貿易網絡，以及與臺灣的相互影響
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: center;">
+            <svg viewBox="0 0 360 320" width="100%" style="max-width: 360px;" role="img" aria-label="國小國際教育由內而外螺旋架構圖：核心自我感知、中層日常生活、外層探究方法">
+              <circle cx="180" cy="160" r="142" fill="var(--surface-tint-blue)" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="5 4" />
+              <circle cx="180" cy="160" r="98" fill="var(--surface-tint-gold)" stroke="var(--tertiary)" stroke-width="1.5" />
+              <circle cx="180" cy="160" r="54" fill="var(--secondary)" />
+              <text x="180" y="155" text-anchor="middle" fill="var(--on-secondary)" font-size="14" font-weight="700">自我感知</text>
+              <text x="180" y="175" text-anchor="middle" fill="var(--on-secondary)" font-size="11">文化濾鏡覺察</text>
+              <text x="180" y="84" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">日常生活</text>
+              <text x="180" y="101" text-anchor="middle" fill="var(--tertiary)" font-size="11">家庭 · 學校 · 社區</text>
+              <text x="180" y="38" text-anchor="middle" fill="var(--secondary)" font-size="13" font-weight="700">探究方法與全球關聯</text>
+              <text x="180" y="294" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">知識 × 技能 × 態度 × 價值觀（OECD 轉化素養）</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive T-shirt Comparison -->
+      <h3 class="sub-heading">經典案例對照：為什麼「各科都做同一主題」不等於跨域？</h3>
+      <p class="sub-caption">切換下方檢視模式，比較以「T-shirt」為題材時的兩種跨科設計差異。</p>
+      <div class="visual-frame">
+        <div class="toggle-group" role="tablist" aria-label="T-shirt 單元設計模式切換">
+          <button type="button" class="toggle-btn is-active" id="btn-mode-collage" onclick="setTshirtMode('collage')">模式 A：活動拼貼（應避免）</button>
+          <button type="button" class="toggle-btn" id="btn-mode-concept" onclick="setTshirtMode('concept')">模式 B：概念統整（目標模式）</button>
+        </div>
+        <div id="tshirt-panel"></div>
+      </div>
+
+      <!-- 3 Pitfall Checklists (Interactive & Persisted) -->
+      <h3 class="sub-heading">跨文化設計 3 個避坑自我檢核（點擊勾選把關）</h3>
+      <div style="display: grid; gap: var(--space-sm);" id="pitfall-checks">
+        <label class="check-item" id="label-check-1">
+          <input type="checkbox" id="check-1" onchange="togglePitfall(1)">
+          <div>
+            <strong>1. 已「去素材化」拿掉表層載體</strong>
+            <p style="margin: var(--space-xs) 0 0; font-size: 0.9rem; color: var(--on-surface-variant);">
+              確認核心概念與學習目標中，已移除特定國家（如泰國）、特定工具（如 Scratch）或單一活動，改為簡短的上位詞彙與跨情境「核心理解」。就算交流對象換成越南、素材換成食物，架構依然能運作。
+            </p>
+          </div>
+        </label>
+        <label class="check-item" id="label-check-2">
+          <input type="checkbox" id="check-2" onchange="togglePitfall(2)">
+          <div>
+            <strong>2. 把刻板印象當成「探究素材」，而非課堂定論</strong>
+            <p style="margin: var(--space-xs) 0 0; font-size: 0.9rem; color: var(--on-surface-variant);">
+              檢查教學引導語，避免無意間的主觀推論（例如隨口說「某國人都愛吃辣」、「某地區就是窮」）。遵循思考進程：初期比較異同 → 中期探究形成原因與實作 → 後期發展觀點與尊重行動。
+            </p>
+          </div>
+        </label>
+        <label class="check-item" id="label-check-3">
+          <input type="checkbox" id="check-3" onchange="togglePitfall(3)">
+          <div>
+            <strong>3. 確認年段垂直深度，避免各年段重複做「文化異同比較」</strong>
+            <p style="margin: var(--space-xs) 0 0; font-size: 0.9rem; color: var(--on-surface-variant);">
+              借鏡雙語教學經驗，三、五年級若觸及相似主題，必須明確拉開探究深度與問題意識，並在中高年段循序輪替國 E1–E12 指標。
+            </p>
+          </div>
+        </label>
+      </div>
+
+      <!-- Grade 3 vs Grade 5 Vertical Alignment Table -->
+      <h3 class="sub-heading">文昌國小三、五年級垂直銜接參考（避免重工）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 18%;">銜接向度</th>
+              <th style="width: 41%;">三年級（中年段）｜文化特展小小導覽員</th>
+              <th style="width: 41%;">五年級（高年段）｜小外交官文化交流</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>核心概念與目標</strong></td>
+              <td>對不同文化的理解與尊重態度；平等參與及選擇的權利（破除性別刻板印象與依專長意願分工）。</td>
+              <td>探究文化形成的地理時空與歷史背景；親身體驗交流與包容態度；將文化知識轉化為易懂內容自信分享。</td>
+            </tr>
+            <tr>
+              <td><strong>GRASPS 表現任務</strong></td>
+              <td>小組合作產出「特展海報」並進行定點導覽解說（結合靜態海報、動態展演或線上展覽），對象為全校師生。</td>
+              <td>採取學年跨班交流模式（三班輪流介紹與闖關），自主規劃海報、簡報或 DIY 互動體驗關卡，引導同儕親身操作。</td>
+            </tr>
+            <tr>
+              <td><strong>評量語言與鷹架</strong></td>
+              <td>評量敘述貼近中年級孩子生活語言；提供結構化語言模板與鷹架（如筆友練習）。</td>
+              <td>三向度 3 分制 Rubric（理解背景、欣賞尊重、轉化表達），持續轉寫為學生聽得懂的具體行動語（如做出模型或互動遊戲）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section id="step-3" class="step-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">STEP 03</span>
+        <span class="dossier-meta">生出目標 · 最省力的實作工具箱</span>
+      </div>
+      <div class="step-header">
+        <h2 class="step-title">套用萬用公式與 AI 協作，快速產出領域目標</h2>
+        <p class="step-lede">先從國 E1–E12 行為動詞挑選素養表現，再組裝各科開展點與 AI Prompt，最後用對話三句型檢核理解證據。</p>
+      </div>
+
+      <!-- Grade Preset Quick Load -->
+      <div class="aside-box" style="margin-bottom: var(--space-lg); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+        <div>
+          <strong>參考文昌實作原型（一鍵帶入範本）：</strong>
+          <span style="font-size: 0.9rem; color: var(--on-surface-variant);">可先載入三年級或五年級範例架構，再改寫為自己領域的版本。</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="loadGradePreset('g3')">帶入三年級｜小小導覽員</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="loadGradePreset('g5')">帶入五年級｜小外交官</button>
+        </div>
+      </div>
+
+      <!-- Formula + Goal Builder & Verb Reference -->
+      <div class="builder-grid">
+        <!-- Left: Goal Formula & 3-Dimension Reflection -->
+        <div class="figure-card">
+          <span class="index-num">TOOL 01 · 學習目標萬用填空公式</span>
+          <h3 style="margin: var(--space-xs) 0 var(--space-sm);">拼出對齊國 E 指標的領域目標</h3>
+          <p style="font-size: 0.88rem; color: var(--on-surface-variant); margin-top: 0;">
+            公式結構：<strong>【學生】能運用【領域學科工具／技能】在【四大實質意涵情境】中展現【素養表現／行動動詞】</strong>
+          </p>
+
+          <div class="field-group">
+            <label class="field-label" for="goal-grade">年級與領域科目</label>
+            <input type="text" id="goal-grade" class="input-ctrl" oninput="updateGoalAndDraft()" value="三年級｜社會與英語跨領域">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="goal-tool">領域學科工具 / 知識技能（學生要學習與運用的工具）</label>
+            <input type="text" id="goal-tool" class="input-ctrl" oninput="updateGoalAndDraft()" value="圖表比較與簡易英語問候句型">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="goal-context">四大實質意涵生活情境（例如：校園餐敘、節慶祈福、社區互動）</label>
+            <input type="text" id="goal-context" class="input-ctrl" oninput="updateGoalAndDraft()" value="不同文化飲食習慣與用餐禮儀的情境">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="goal-verb">素養表現 / 行動動詞（可點右側國 E1–E12 動詞直接帶入）</label>
+            <input type="text" id="goal-verb" class="input-ctrl" oninput="updateGoalAndDraft()" value="覺察差異背後的原因並展現尊重與包容">
+          </div>
+
+          <div class="formula-preview" id="formula-output" aria-live="polite"></div>
+
+          <div class="three-col" style="margin-top: var(--space-md);">
+            <div class="field-group" style="margin-bottom: 0;">
+              <label class="field-label" for="dim-cognitive">認知｜要學什麼</label>
+              <textarea id="dim-cognitive" class="textarea-ctrl" oninput="updateDraftPreview()">理解飲食與禮儀背後的文化與生活脈絡</textarea>
+            </div>
+            <div class="field-group" style="margin-bottom: 0;">
+              <label class="field-label" for="dim-skill">技能｜要做什麼</label>
+              <textarea id="dim-skill" class="textarea-ctrl" oninput="updateDraftPreview()">訪問、整理資料並清楚向同儕導覽說明</textarea>
+            </div>
+            <div class="field-group" style="margin-bottom: 0;">
+              <label class="field-label" for="dim-affective">情意｜內在思維</label>
+              <textarea id="dim-affective" class="textarea-ctrl" oninput="updateDraftPreview()">放下理所當然的文化濾鏡，欣賞多元選擇</textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: E1-E12 Verb Reference -->
+        <div class="figure-card">
+          <span class="index-num">TOOL 02 · 國 E1–E12 行為動詞參考精簡表</span>
+          <h3 style="margin: var(--space-xs) 0 var(--space-sm);">依四大實質意涵挑選動詞</h3>
+          <p style="font-size: 0.88rem; color: var(--on-surface-variant); margin-top: 0;">
+            篩選意涵類別，點擊任一動詞即可填入左側「素養表現 / 行動動詞」欄位。
+          </p>
+
+          <div class="filter-pills" id="meaning-filters" role="group" aria-label="四大意涵篩選">
+            <button type="button" class="filter-pill is-active" onclick="selectMeaning('all')">全部四大意涵</button>
+            <button type="button" class="filter-pill" onclick="selectMeaning('value')">彰顯國家價值</button>
+            <button type="button" class="filter-pill" onclick="selectMeaning('culture')">尊重多元文化</button>
+            <button type="button" class="filter-pill" onclick="selectMeaning('mobility')">強化國際移動力</button>
+            <button type="button" class="filter-pill" onclick="selectMeaning('citizen')">全球公民責任</button>
+          </div>
+
+          <div id="verb-cards-container" style="display: grid; gap: var(--space-sm);"></div>
+        </div>
+      </div>
+
+      <!-- AI Prompt Generator -->
+      <div class="figure-card" style="margin-top: var(--space-xl);">
+        <span class="index-num">TOOL 03 · 一鍵複製 AI 協作 PROMPT 範本</span>
+        <h3 style="margin: var(--space-xs) 0 var(--space-sm);">結合各科開展點與 3 個關鍵概念細項，快速產出教學草案</h3>
+        <div class="two-col">
+          <div>
+            <div class="field-group">
+              <label class="field-label" for="ai-grade">共備年級與參與科目</label>
+              <input type="text" id="ai-grade" class="input-ctrl" oninput="updateAiPrompt()" value="三年級（體育、英語、社會、藝術、資訊）">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ai-entry">各科原本要教的教材開展點</label>
+              <textarea id="ai-entry" class="textarea-ctrl" oninput="updateAiPrompt()">社會：認識家鄉生活與節慶；英語：招呼語與飲食字彙；體育：世界童玩與合作遊戲；藝術：色彩符號海報設計；資訊：數位資料整理與簡報</textarea>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ai-concepts">跨科共同討論出來的 3 個關鍵概念細項（文化學習 / 全球議題 / 國際關聯）</label>
+              <textarea id="ai-concepts" class="textarea-ctrl" oninput="updateAiPrompt()">1. 文化多樣性與符號背後的生活意義
+2. 破除刻板印象與平等尊重的態度
+3. 連結在地經驗與全球生活脈絡</textarea>
+            </div>
+          </div>
+          <div>
+            <div class="field-label" id="ai-prompt-heading">即時組裝完成的 AI 提示詞（可直接複製貼給 AI 協作）</div>
+            <div class="code-box" id="ai-prompt-output" aria-labelledby="ai-prompt-heading"></div>
+            <div style="margin-top: var(--space-md); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm);">
+              <button type="button" class="btn btn-primary" onclick="copyTextById('ai-prompt-output', 'ai-copy-msg')">
+                <i data-lucide="copy" style="width: 16px; height: 16px;"></i> 一鍵複製 AI Prompt
+              </button>
+              <span class="inline-status" id="ai-copy-msg" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listening & Speaking Scaffolding + GRASPS Student Language Reminder -->
+      <h3 class="sub-heading">專業對話與「學生語言化」評量提示</h3>
+      <p class="sub-caption">自己備課或小組共備卡關時，用這組提問確認自己沒有停在表面活動比較。</p>
+      <div class="two-col">
+        <div class="figure-card">
+          <span class="index-num">DIALOGUE · 共備「說與聽」三句型</span>
+          <h4 style="margin: var(--space-xs) 0 var(--space-sm);">說者講清楚，聽者找交集</h4>
+          <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.92rem;">
+            <li><strong>說者 ①：</strong>我的課主題是……（我在教什麼？）</li>
+            <li><strong>說者 ②：</strong>學生要學會……（核心學習是什麼？）</li>
+            <li><strong>說者 ③：</strong>學生學會後可以……（這個學習能拿來做什麼？）</li>
+          </ul>
+          <hr style="border: none; border-top: 1px solid var(--outline-variant); margin: var(--space-md) 0;">
+          <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.92rem; color: var(--secondary);">
+            <li><strong>聽者提問：</strong>哪一句話，讓我想到自己的課？「哪個問題，我也有？」</li>
+            <li><strong>同儕互問：</strong>「你們為什麼選擇＿＿這個關鍵概念細項？」</li>
+            <li><strong>理解檢核：</strong>「學生要做到什麼，才能看出他們真的理解了＿＿，而不只是表面比較？」</li>
+          </ul>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">ASSESSMENT · GRASPS 與評量學生語言化</span>
+          <h4 style="margin: var(--space-xs) 0 var(--space-sm);">把教師術語改寫成孩子聽得懂的具體行動</h4>
+          <p style="font-size: 0.92rem; margin: 0 0 var(--space-sm);">
+            設計表現任務時，可參照 <strong>GRASPS（目標、角色、對象、情境、表現、標準）</strong>，並讓學生直接看懂評量規準在做什麼：
+          </p>
+          <div class="compare-box is-activity" style="padding: var(--space-sm) var(--space-md); margin-bottom: var(--space-sm);">
+            <strong>教師端術語（難於自評）：</strong>「能充分消化資料並有效轉化文化內容」
+          </div>
+          <div class="compare-box is-course" style="padding: var(--space-sm) var(--space-md);">
+            <strong>學生語言化（具體可操作）：</strong>「我能做出一個實體小模型或設計一個操作遊戲，讓沒學過的人玩一次就懂它的文化特色」
+          </div>
+          <div class="field-group" style="margin-top: var(--space-md); margin-bottom: 0;">
+            <label class="field-label" for="grasps-note">我的單元表現任務構想（GRASPS 角色與產出）</label>
+            <input type="text" id="grasps-note" class="input-ctrl" oninput="updateDraftPreview()" value="角色：小小導覽員｜對象：全校師生｜產出：對照海報與現場體驗解說">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section id="step-4" class="step-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">STEP 04</span>
+        <span class="dossier-meta">先試跑再修正 · 免後台協作與證據累積</span>
+      </div>
+      <div class="step-header">
+        <h2 class="step-title">有雛形就先走進教室，在實作中累積評量證據</h2>
+        <p class="step-lede">本網站採「靜態鷹架 ＋ 外部共創工具」架構，不需架設後台即可安全留存你的備課草稿與團隊連結。</p>
+      </div>
+
+      <!-- Trial Run Encouragement -->
+      <div class="aside-box" style="margin-bottom: var(--space-xl);">
+        <span class="index-num">ACTION MINDSET · 課堂實質試行原則</span>
+        <p style="margin: var(--space-xs) 0 0;">
+          <strong>已有具體雛形之單元毋須等待全校課程完美定稿：</strong>先從 2 至 4 節微課程進班試跑，在教學實踐中滾動修正，並結合<strong>公開課拍照錄影</strong>與校園<strong>「國際教育布告欄布置」</strong>，順手累積學生作品、照片與影音作為最真實的評量證據。
+        </p>
+      </div>
+
+      <!-- Co-prep Draft Export Workbench -->
+      <h3 class="sub-heading">個人共備草稿單：一鍵複製貼至 Word 或下載留存</h3>
+      <p class="sub-caption">上方各步驟所選填的切入範例、核心概念與學習目標已自動整理如下，並即時儲存在目前工作階段中。</p>
+      <div class="figure-card">
+        <div class="draft-preview" id="coprep-draft-output"></div>
+        <div style="margin-top: var(--space-md); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm);">
+          <button type="button" class="btn btn-primary" onclick="copyTextById('coprep-draft-output', 'draft-action-msg')">
+            <i data-lucide="clipboard-check" style="width: 16px; height: 16px;"></i> 複製草稿（貼入 Word / 文件）
+          </button>
+          <button type="button" class="btn btn-accent" onclick="downloadCoprepDraft()">
+            <i data-lucide="download" style="width: 16px; height: 16px;"></i> 下載共備紀錄檔 (.txt)
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="resetCoprepDraft(this)">
+            <i data-lucide="rotate-ccw" style="width: 16px; height: 16px;"></i> 重設為預設範例
+          </button>
+          <span class="inline-status" id="draft-action-msg" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <!-- 4 No-Backend External Collaboration Slots -->
+      <h3 class="sub-heading">免後台團隊協作入口備忘（四個外部共用平台插槽）</h3>
+      <p class="sub-caption">靜態共備站負責提供思考鷹架，上傳作品、拍照存證與排課分工則交給學校現有的 Padlet 與 Google 雲端。工作小組可將網址貼入下方備忘欄保存或複製。</p>
+      <div class="two-col" id="collab-slots">
+        <div class="slot-card">
+          <span class="index-num">WORKSPACE 01 · PADLET</span>
+          <h4 style="margin: 0;">各年段 Padlet 共備牆</h4>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--on-surface-variant);">用途：上傳各科學習目標、課堂活動設計，並進行同儕互問對談。</p>
+          <div class="slot-row">
+            <div class="field-group">
+              <label class="field-label" for="slot-padlet">填入學校 Padlet 名稱或連結備忘</label>
+              <input type="text" id="slot-padlet" class="input-ctrl" oninput="saveCollabSlots()" value="[請在此填入各年段 Padlet 連結]">
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="copyInputVal('slot-padlet', 'msg-padlet')">複製</button>
+          </div>
+          <span class="inline-status" id="msg-padlet" aria-live="polite" style="margin-left: 0;"></span>
+        </div>
+
+        <div class="slot-card">
+          <span class="index-num">WORKSPACE 02 · GOOGLE DRIVE</span>
+          <h4 style="margin: 0;">課堂試跑證據上傳區</h4>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--on-surface-variant);">用途：共用雲端資料夾，方便教師手機拍完公開課照片、錄影或學生作品後直接上傳。</p>
+          <div class="slot-row">
+            <div class="field-group">
+              <label class="field-label" for="slot-drive">填入共用 Google 雲端資料夾連結備忘</label>
+              <input type="text" id="slot-drive" class="input-ctrl" oninput="saveCollabSlots()" value="[請在此填入試跑證據雲端連結]">
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="copyInputVal('slot-drive', 'msg-drive')">複製</button>
+          </div>
+          <span class="inline-status" id="msg-drive" aria-live="polite" style="margin-left: 0;"></span>
+        </div>
+
+        <div class="slot-card">
+          <span class="index-num">WORKSPACE 03 · GOOGLE SHEETS</span>
+          <h4 style="margin: 0;">跨科排課週數與教學分工表</h4>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--on-surface-variant);">用途：確認各科授課週數、單元先後順序與已輪替之國 E1–E12 指標，避免重複教學。</p>
+          <div class="slot-row">
+            <div class="field-group">
+              <label class="field-label" for="slot-sheet">填入跨科分工試算表連結備忘</label>
+              <input type="text" id="slot-sheet" class="input-ctrl" oninput="saveCollabSlots()" value="[請在此填入排課與分工表連結]">
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="copyInputVal('slot-sheet', 'msg-sheet')">複製</button>
+          </div>
+          <span class="inline-status" id="msg-sheet" aria-live="polite" style="margin-left: 0;"></span>
+        </div>
+
+        <div class="slot-card">
+          <span class="index-num">WORKSPACE 04 · FEEDBACK FORM</span>
+          <h4 style="margin: 0;">共備反思與回饋表單</h4>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--on-surface-variant);">用途：記錄試跑後的學生反應、待調整鷹架與下一階段研習需求。</p>
+          <div class="slot-row">
+            <div class="field-group">
+              <label class="field-label" for="slot-form">填入反思與回饋表單連結備忘</label>
+              <input type="text" id="slot-form" class="input-ctrl" oninput="saveCollabSlots()" value="[請在此填入反思回饋表單連結]">
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="copyInputVal('slot-form', 'msg-form')">複製</button>
+          </div>
+          <span class="inline-status" id="msg-form" aria-live="polite" style="margin-left: 0;"></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-sources">
+        資料整理自臺北市文昌國小 115 學年度國際教育課程小組共備簡報與 9/11、10/02、11/06、12/04 共備會議紀錄、共備轉型紀要與跨文化教育規劃筆記。
+      </p>
+      <p class="footer-copy">© 2026 Kelly Zhong. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    const EXAMPLES = [
+      {
+        id: `picnic`,
+        num: `01`,
+        tag: `飲食與禁忌`,
+        title: `從「校外教學與野餐」看見飲食習慣與禁忌`,
+        desc: `除了六大類食物，更延伸思考：為什麼有人不吃牛、不吃豬或只吃素？在團體餐敘中如何尊重別人的飲食選擇？`,
+        context: `校外教學與團體野餐時的飲食習慣與禁忌情境`,
+        concept: `尊重不同文化與宗教的飲食規範`
+      },
+      {
+        id: `greeting`,
+        num: `02`,
+        tag: `人際禮貌`,
+        title: `從「打招呼與稱謂」看見人際距離與禮貌`,
+        desc: `臺灣習慣叫「阿姨、叔叔」，或用「吃飽沒？」打招呼；不同文化對距離感、眼神接觸與稱呼長輩的方式有何不同？`,
+        context: `跨文化日常見面問候與稱謂禮儀情境`,
+        concept: `理解高／低語境與人際距離差異`
+      },
+      {
+        id: `cleaning`,
+        num: `03`,
+        tag: `責任分工`,
+        title: `從「校園打掃與值日生」看見責任與分工文化`,
+        desc: `臺灣學生習慣自己掃教室，但有些國家的學校由清潔人員負責——背後對「學習」與「分工」的想像有什麼不一樣？`,
+        context: `比較不同校園的環境維護與分工制度情境`,
+        concept: `覺察勞動分工背後的文化價值觀`
+      },
+      {
+        id: `games`,
+        num: `04`,
+        tag: `規則價值`,
+        title: `從「體育課的世界童玩與遊戲」看見規則背後的價值`,
+        desc: `同樣是丟球或跳格子，不同地方的遊戲規則是強調競爭贏得勝利，還是強調合作不讓任何人出局？`,
+        context: `體育課操作世界各國傳統童玩與遊戲規則的情境`,
+        concept: `從遊戲規則反思競爭與合作價值`
+      },
+      {
+        id: `nightmarket`,
+        num: `05`,
+        tag: `永續兩難`,
+        title: `從「便利商店與夜市」看見包裝、便利與永續的兩難`,
+        desc: `我們習以為常的塑膠袋與手搖飲杯，放眼全球減塑趨勢，便利與環保之間該怎麼取得平衡？`,
+        context: `夜市與超商消費時面對塑膠便利與環境永續的兩難情境`,
+        concept: `負責任的消費選擇與全球減塑行動`
+      },
+      {
+        id: `festivals`,
+        num: `06`,
+        tag: `祈福心意`,
+        title: `從「過年與各國節慶」看見人們祈福的不同方式`,
+        desc: `拿掉只看熱鬧的活動，探索為什麼不同地方都在特定季節祈求平安、豐收或團圓？形式不同，但心意相同。`,
+        context: `探討臺灣與不同文化節慶習俗背後的共同祈願情境`,
+        concept: `跨越表面習俗，看見人類共同的情感與價值`
+      },
+      {
+        id: `community`,
+        num: `07`,
+        tag: `在地共存`,
+        title: `從「社區裡的異國招牌與新住民鄰居」看見文化共存`,
+        desc: `不用飛出國，走在校園周邊就能看見多元族群的生活足跡，我們平常是用好奇還是貼標籤的眼光看待？`,
+        context: `走訪校園周邊社區觀察多元文化生活足跡的情境`,
+        concept: `破除刻板印象並實踐平等友善的社區共存`
+      }
+    ];
+
+    const VERB_GROUPS = [
+      {
+        key: `value`,
+        title: `意涵一｜彰顯國家價值（國E1–E3）`,
+        summary: `從自我文化認同出發，認識臺灣特色與世界連結。`,
+        verbs: [`辨識在地文化特色`, `說明臺灣與世界的連結`, `自信介紹家鄉文化脈絡`, `反思自身文化經驗`]
+      },
+      {
+        key: `culture`,
+        title: `意涵二｜尊重多元文化與國際理解（國E4–E6）`,
+        summary: `看見差異背後的成因，放下濾鏡、不強化刻板印象。`,
+        verbs: [`覺察差異背後的原因並展現尊重與包容`, `辨識並破除刻板印象`, `比較異同並闡述形成背景`, `以同理傾聽回應不同觀點`]
+      },
+      {
+        key: `mobility`,
+        title: `意涵三｜強化國際移動力（國E7–E9）`,
+        summary: `運用語言、數位與跨文化溝通工具，把知識轉化為易懂表達。`,
+        verbs: [`運用簡易外語與非語言策略溝通`, `將文化知識轉化為易懂的體驗內容`, `與同儕依專長協作完成導覽任務`, `善用多媒材清楚分享交流`]
+      },
+      {
+        key: `citizen`,
+        title: `意涵四｜善盡全球公民責任（國E10–E12）`,
+        summary: `關注基本人權、平等參與與永續發展，做出負責任的行動。`,
+        verbs: [`提出具體可行之在地永續行動`, `實踐平等參與及選擇的權利`, `權衡便利與環境責任之兩難`, `展現對人權與公共議題的關懷`]
+      }
+    ];
+
+    const APP_DEFAULTS = {
+      selectedExampleId: `picnic`,
+      tshirtMode: `collage`,
+      pitfalls: [false, false, false],
+      meaningFilter: `all`,
+      goalGrade: `三年級｜社會與英語跨領域`,
+      goalTool: `圖表比較與簡易英語問候句型`,
+      goalContext: `不同文化飲食習慣與用餐禮儀的情境`,
+      goalVerb: `覺察差異背後的原因並展現尊重與包容`,
+      dimCognitive: `理解飲食與禮儀背後的文化與生活脈絡`,
+      dimSkill: `訪問、整理資料並清楚向同儕導覽說明`,
+      dimAffective: `放下理所當然的文化濾鏡，欣賞多元選擇`,
+      aiGrade: `三年級（體育、英語、社會、藝術、資訊）`,
+      aiEntry: `社會：認識家鄉生活與節慶；英語：招呼語與飲食字彙；體育：世界童玩與合作遊戲；藝術：色彩符號海報設計；資訊：數位資料整理與簡報`,
+      aiConcepts: `1. 文化多樣性與符號背後的生活意義\n2. 破除刻板印象與平等尊重的態度\n3. 連結在地經驗與全球生活脈絡`,
+      graspsNote: `角色：小小導覽員｜對象：全校師生｜產出：對照海報與現場體驗解說`,
+      slotPadlet: `[請在此填入各年段 Padlet 連結]`,
+      slotDrive: `[請在此填入試跑證據雲端連結]`,
+      slotSheet: `[請在此填入排課與分工表連結]`,
+      slotForm: `[請在此填入反思回饋表單連結]`
+    };
+
+    let appState = Object.assign({}, APP_DEFAULTS, { pitfalls: [...APP_DEFAULTS.pitfalls] });
+
+    function getEl(id) {
+      return document.getElementById(id);
+    }
+
+    function renderExamples() {
+      const grid = getEl('examples-grid');
+      if (!grid) return;
+      grid.innerHTML = EXAMPLES.map(function (ex) {
+        const isSelected = appState.selectedExampleId === ex.id;
+        return `
+          <article class="example-card ${isSelected ? 'is-selected' : ''}">
+            <div>
+              <div class="example-meta">
+                <span class="index-num">ENTRY ${ex.num}</span>
+                <span class="tag-chip">${ex.tag}</span>
+              </div>
+              <h3 class="example-title">${ex.title}</h3>
+              <p class="example-desc">${ex.desc}</p>
+            </div>
+            <div>
+              <button type="button" class="btn ${isSelected ? 'btn-accent' : 'btn-secondary'} btn-sm" onclick="selectExample('${ex.id}')">
+                ${isSelected ? '已選為共備起點（已帶入 Step 3）' : '選為共備起點'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function selectExample(id) {
+      const found = EXAMPLES.find(function (e) { return e.id === id; });
+      if (!found) return;
+      appState.selectedExampleId = found.id;
+      appState.goalContext = found.context;
+      const ctxEl = getEl('goal-context');
+      if (ctxEl) ctxEl.value = found.context;
+      renderExamples();
+      updateGoalAndDraft();
+      persistState();
+    }
+
+    function setTshirtMode(mode) {
+      appState.tshirtMode = mode === 'concept' ? 'concept' : 'collage';
+      const btnCollage = getEl('btn-mode-collage');
+      const btnConcept = getEl('btn-mode-concept');
+      if (btnCollage) btnCollage.classList.toggle('is-active', appState.tshirtMode === 'collage');
+      if (btnConcept) btnConcept.classList.toggle('is-active', appState.tshirtMode === 'concept');
+      renderTshirtPanel();
+      persistState();
+    }
+
+    function renderTshirtPanel() {
+      const panel = getEl('tshirt-panel');
+      if (!panel) return;
+      if (appState.tshirtMode === 'collage') {
+        panel.innerHTML = `
+          <div class="visual-split">
+            <div>
+              <span class="tag-chip" style="background: var(--surface-tint-brick); color: var(--error);">缺乏實質統整性</span>
+              <h4 style="margin: var(--space-xs) 0 var(--space-sm);">問題：各科圍繞同一物品各自做活動，抽掉一科不影響整體</h4>
+              <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.92rem; color: var(--on-surface-variant);">
+                <li><strong>社會科：</strong>查衣服產地標示</li>
+                <li><strong>英語科：</strong>學衣服顏色與尺寸單字</li>
+                <li><strong>藝術科：</strong>在 T-shirt 圖樣上彩繪</li>
+                <li><strong>資訊科：</strong>製作賣衣服的宣傳海報</li>
+              </ul>
+              <p style="margin: var(--space-sm) 0 0; font-size: 0.9rem; color: var(--error); font-weight: 600;">
+                結果：看似熱鬧，但缺少「為什麼要買、生產鏈對世界有何影響」的共同理解。
+              </p>
+            </div>
+            <div style="display: flex; justify-content: center;">
+              <svg viewBox="0 0 360 220" width="100%" style="max-width: 360px;" role="img" aria-label="活動拼貼模式示意圖：各科各自獨立圍繞T-shirt">
+                <rect x="130" y="85" width="100" height="44" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" />
+                <text x="180" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">T-shirt 物品</text>
+                <rect x="20" y="20" width="100" height="36" rx="4" fill="var(--surface-tint-brick)" stroke="var(--data-4)" />
+                <text x="70" y="43" text-anchor="middle" font-size="12" fill="var(--on-surface)">社會：查產地</text>
+                <rect x="240" y="20" width="100" height="36" rx="4" fill="var(--surface-tint-brick)" stroke="var(--data-4)" />
+                <text x="290" y="43" text-anchor="middle" font-size="12" fill="var(--on-surface)">英語：學顏色</text>
+                <rect x="20" y="164" width="100" height="36" rx="4" fill="var(--surface-tint-brick)" stroke="var(--data-4)" />
+                <text x="70" y="187" text-anchor="middle" font-size="12" fill="var(--on-surface)">藝術：畫圖案</text>
+                <rect x="240" y="164" width="100" height="36" rx="4" fill="var(--surface-tint-brick)" stroke="var(--data-4)" />
+                <text x="290" y="187" text-anchor="middle" font-size="12" fill="var(--on-surface)">資訊：做海報</text>
+                <line x1="90" y1="56" x2="145" y2="85" stroke="var(--data-context)" stroke-dasharray="4 4" stroke-width="1.5" />
+                <line x1="270" y1="56" x2="215" y2="85" stroke="var(--data-context)" stroke-dasharray="4 4" stroke-width="1.5" />
+                <line x1="90" y1="164" x2="145" y2="129" stroke="var(--data-context)" stroke-dasharray="4 4" stroke-width="1.5" />
+                <line x1="270" y1="164" x2="215" y2="129" stroke="var(--data-context)" stroke-dasharray="4 4" stroke-width="1.5" />
+              </svg>
+            </div>
+          </div>
+        `;
+      } else {
+        panel.innerHTML = `
+          <div class="visual-split">
+            <div>
+              <span class="tag-chip" style="background: var(--surface-tint-pine); color: var(--positive);">形成跨科共同理解</span>
+              <h4 style="margin: var(--space-xs) 0 var(--space-sm);">解方：提升至上位核心概念（SDGs「負責任的消費與生產」）</h4>
+              <p style="margin: 0 0 var(--space-sm); font-size: 0.92rem; color: var(--on-surface-variant);">
+                此時 <strong>T-shirt 只是可替換的探究載體</strong>（換成手機或食物也成立）。各科工具共同支撐同一個深層問題：「一件衣服如何連結全球勞工、環境與我的消費選擇？」
+              </p>
+              <p style="margin: 0; font-size: 0.9rem; color: var(--positive); font-weight: 600;">
+                結果：每一科都不可或缺，學生能帶著「責任消費」的概念遷移到其他生活商品。
+              </p>
+            </div>
+            <div style="display: flex; justify-content: center;">
+              <svg viewBox="0 0 360 220" width="100%" style="max-width: 360px;" role="img" aria-label="概念統整模式示意圖：各科匯聚於上位概念負責任的消費與生產">
+                <rect x="85" y="76" width="190" height="58" rx="6" fill="var(--secondary)" />
+                <text x="180" y="101" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-secondary)">上位核心概念</text>
+                <text x="180" y="121" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary-container)">負責任的消費與生產</text>
+                <rect x="16" y="14" width="104" height="34" rx="4" fill="var(--surface-tint-pine)" stroke="var(--data-3)" />
+                <text x="68" y="36" text-anchor="middle" font-size="12" fill="var(--on-surface)">社會：全球生產鏈</text>
+                <rect x="240" y="14" width="104" height="34" rx="4" fill="var(--surface-tint-pine)" stroke="var(--data-3)" />
+                <text x="292" y="36" text-anchor="middle" font-size="12" fill="var(--on-surface)">英語：永續倡議詞</text>
+                <rect x="16" y="170" width="104" height="34" rx="4" fill="var(--surface-tint-pine)" stroke="var(--data-3)" />
+                <text x="68" y="192" text-anchor="middle" font-size="12" fill="var(--on-surface)">藝術：舊衣再生設計</text>
+                <rect x="240" y="170" width="104" height="34" rx="4" fill="var(--surface-tint-pine)" stroke="var(--data-3)" />
+                <text x="292" y="192" text-anchor="middle" font-size="12" fill="var(--on-surface)">資訊：碳足跡數據</text>
+                <line x1="90" y1="48" x2="135" y2="76" stroke="var(--data-3)" stroke-width="2" />
+                <line x1="270" y1="48" x2="225" y2="76" stroke="var(--data-3)" stroke-width="2" />
+                <line x1="90" y1="170" x2="135" y2="134" stroke="var(--data-3)" stroke-width="2" />
+                <line x1="270" y1="170" x2="225" y2="134" stroke="var(--data-3)" stroke-width="2" />
+              </svg>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function togglePitfall(idx) {
+      const cb = getEl('check-' + idx);
+      const lbl = getEl('label-check-' + idx);
+      if (!cb || !lbl) return;
+      appState.pitfalls[idx - 1] = cb.checked;
+      lbl.classList.toggle('is-checked', cb.checked);
+      updateNavProgress();
+      persistState();
+    }
+
+    function selectMeaning(key) {
+      appState.meaningFilter = key;
+      const pills = document.querySelectorAll('#meaning-filters .filter-pill');
+      const keys = ['all', 'value', 'culture', 'mobility', 'citizen'];
+      pills.forEach(function (btn, idx) {
+        btn.classList.toggle('is-active', keys[idx] === key);
+      });
+      renderVerbCards();
+      persistState();
+    }
+
+    function renderVerbCards() {
+      const container = getEl('verb-cards-container');
+      if (!container) return;
+      const filtered = appState.meaningFilter === 'all'
+        ? VERB_GROUPS
+        : VERB_GROUPS.filter(function (g) { return g.key === appState.meaningFilter; });
+
+      container.innerHTML = filtered.map(function (group) {
+        const buttons = group.verbs.map(function (v) {
+          const picked = appState.goalVerb === v;
+          return `<button type="button" class="verb-btn ${picked ? 'is-picked' : ''}" onclick="pickVerb('${v}')">${v}</button>`;
+        }).join('');
+        return `
+          <div style="background: var(--background); border: var(--card-border); border-radius: var(--rounded); padding: var(--space-md);">
+            <div style="font-weight: 700; font-size: 0.92rem; color: var(--secondary);">${group.title}</div>
+            <div style="font-size: 0.82rem; color: var(--on-surface-variant); margin-top: 2px;">${group.summary}</div>
+            <div class="verb-chips">${buttons}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function pickVerb(verbText) {
+      appState.goalVerb = verbText;
+      const el = getEl('goal-verb');
+      if (el) el.value = verbText;
+      renderVerbCards();
+      updateGoalAndDraft();
+      persistState();
+    }
+
+    function loadGradePreset(preset) {
+      if (preset === 'g3') {
+        appState.goalGrade = `三年級｜英語、社會、藝術跨領域`;
+        appState.goalTool = `節慶符號比較表與簡易英語介紹句型`;
+        appState.goalContext = `臺灣與其他國家節慶文化及小組合作情境`;
+        appState.goalVerb = `辨識並破除刻板印象，依專長分工合作完成導覽`;
+        appState.dimCognitive = `比較臺灣與各國節慶符號異同，認識平等參與權利`;
+        appState.dimSkill = `與組員依意願分工製作特展海報並擔任小小導覽員`;
+        appState.dimAffective = `以尊重包容態度看待多元文化與性別角色`;
+        appState.graspsNote = `三年級｜角色：文化特展小小導覽員｜對象：全校師生｜產出：特展海報與定點導覽`;
+      } else {
+        appState.goalGrade = `五年級｜社會、體育、資訊跨領域`;
+        appState.goalTool = `地理時空脈絡分析與互動關卡設計`;
+        appState.goalContext = `跨班多元文化親身體驗與交流情境`;
+        appState.goalVerb = `將文化知識轉化為易懂的體驗內容並自信分享`;
+        appState.dimCognitive = `說明不同文化異同及其地理、歷史形成背景`;
+        appState.dimSkill = `設計互動體驗關卡、實體模型或簡報進行跨班交流`;
+        appState.dimAffective = `主動參與體驗，展現開放、包容與欣賞多元文化的態度`;
+        appState.graspsNote = `五年級｜角色：小外交官｜對象：學年跨班同儕｜產出：文化體驗攤位／DIY 關卡與簡報`;
+      }
+      syncInputsFromState();
+      renderVerbCards();
+      updateGoalAndDraft();
+      updateAiPrompt();
+      persistState();
+    }
+
+    function updateGoalAndDraft() {
+      const gGrade = getEl('goal-grade');
+      const gTool = getEl('goal-tool');
+      const gCtx = getEl('goal-context');
+      const gVerb = getEl('goal-verb');
+      if (gGrade) appState.goalGrade = gGrade.value;
+      if (gTool) appState.goalTool = gTool.value;
+      if (gCtx) appState.goalContext = gCtx.value;
+      if (gVerb) appState.goalVerb = gVerb.value;
+
+      const out = getEl('formula-output');
+      if (out) {
+        out.textContent = `【${appState.goalGrade || '學生'}】學生能運用【${appState.goalTool || '領域學科工具'}】，在【${appState.goalContext || '跨文化生活情境'}】中，【${appState.goalVerb || '展現素養表現'}】。`;
+      }
+      updateDraftPreview();
+      updateNavProgress();
+    }
+
+    function updateAiPrompt() {
+      const gradeEl = getEl('ai-grade');
+      const entryEl = getEl('ai-entry');
+      const conceptsEl = getEl('ai-concepts');
+      if (gradeEl) appState.aiGrade = gradeEl.value;
+      if (entryEl) appState.aiEntry = entryEl.value;
+      if (conceptsEl) appState.aiConcepts = conceptsEl.value;
+
+      const promptOut = getEl('ai-prompt-output');
+      if (promptOut) {
+        promptOut.textContent =
+`你是國小國際教育與跨領域課程專家。我們正在進行【${appState.aiGrade}】共備。
+各科原本要教的教材開展點如下：
+${appState.aiEntry}
+
+請結合國際教育三大主軸（文化學習、全球議題、國際關聯）以下 3 個關鍵概念細項：
+${appState.aiConcepts}
+
+並以「文化只是入口，引導學生放下文化濾鏡、認識差異→理解差異→尊重差異→反思自己」為原則（避免流於表面比較或強化刻板印象），幫我們提煉 2 至 3 個適合跨科合作的「學習目標」、以及其對應的「課堂活動」與「學生聽得懂的評量檢核語」。`;
+      }
+      persistState();
+    }
+
+    function updateDraftPreview() {
+      const dc = getEl('dim-cognitive');
+      const ds = getEl('dim-skill');
+      const da = getEl('dim-affective');
+      const gn = getEl('grasps-note');
+      if (dc) appState.dimCognitive = dc.value;
+      if (ds) appState.dimSkill = ds.value;
+      if (da) appState.dimAffective = da.value;
+      if (gn) appState.graspsNote = gn.value;
+
+      const ex = EXAMPLES.find(function (item) { return item.id === appState.selectedExampleId; }) || EXAMPLES[0];
+      const checkedCount = appState.pitfalls.filter(Boolean).length;
+      const draftEl = getEl('coprep-draft-output');
+      if (draftEl) {
+        draftEl.textContent =
+`臺北市文昌國小｜跨文化概念為本共備草稿單
+==================================================
+一、日常文化入口（Step 1）
+・選定入口範例：${ex.title}
+・上位核心概念：${ex.concept}
+
+二、避坑檢核進度（Step 2）
+・已完成自我檢核：${checkedCount} / 3 項（${appState.pitfalls[0] ? '已去素材化' : '待確認去素材化'}／${appState.pitfalls[1] ? '已檢視刻板印象' : '待檢視刻板印象'}／${appState.pitfalls[2] ? '已對齊年段深度' : '待對齊年段深度'}）
+
+三、領域學習目標（Step 3）
+・適用對象與科目：${appState.goalGrade}
+・目標句型：【學生】能運用【${appState.goalTool}】，在【${appState.goalContext}】中，【${appState.goalVerb}】。
+・認知（學什麼）：${appState.dimCognitive}
+・技能（做什麼）：${appState.dimSkill}
+・情意（內在思維）：${appState.dimAffective}
+
+四、表現任務與試跑規劃（Step 3–4）
+・GRASPS 任務構想：${appState.graspsNote}
+・試跑提醒：先以 2 至 4 節微課程進班試行，結合公開課拍照錄影或布告欄布置累積評量證據。`;
+      }
+      persistState();
+    }
+
+    function updateNavProgress() {
+      const label = getEl('nav-progress-label');
+      if (!label) return;
+      const ex = EXAMPLES.find(function (item) { return item.id === appState.selectedExampleId; });
+      const checkedCount = appState.pitfalls.filter(Boolean).length;
+      label.textContent = `起點：${ex ? ex.tag : '自訂'} ｜ 檢核 ${checkedCount}/3`;
+    }
+
+    function saveCollabSlots() {
+      const p = getEl('slot-padlet');
+      const d = getEl('slot-drive');
+      const s = getEl('slot-sheet');
+      const f = getEl('slot-form');
+      if (p) appState.slotPadlet = p.value;
+      if (d) appState.slotDrive = d.value;
+      if (s) appState.slotSheet = s.value;
+      if (f) appState.slotForm = f.value;
+      persistState();
+    }
+
+    function copyTextById(sourceId, msgId) {
+      const src = getEl(sourceId);
+      const msg = getEl(msgId);
+      if (!src) return;
+      const text = src.textContent || '';
+      copyToClipboard(text, msg);
+    }
+
+    function copyInputVal(inputId, msgId) {
+      const inp = getEl(inputId);
+      const msg = getEl(msgId);
+      if (!inp) return;
+      copyToClipboard(inp.value || '', msg);
+    }
+
+    function copyToClipboard(text, msgEl) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showStatus(msgEl, '已複製到剪貼簿，可直接貼上使用。');
+        }).catch(function () {
+          fallbackCopy(text, msgEl);
+        });
+      } else {
+        fallbackCopy(text, msgEl);
+      }
+    }
+
+    function fallbackCopy(text, msgEl) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showStatus(msgEl, '已複製到剪貼簿，可直接貼上使用。');
+      } catch (e) {
+        showStatus(msgEl, '無法自動複製，請手動選取文字框內容複製。');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showStatus(el, text) {
+      if (!el) return;
+      el.textContent = text;
+      setTimeout(function () {
+        if (el.textContent === text) el.textContent = '';
+      }, 3200);
+    }
+
+    function downloadCoprepDraft() {
+      const draftEl = getEl('coprep-draft-output');
+      const msgEl = getEl('draft-action-msg');
+      if (!draftEl) return;
+      const content = draftEl.textContent || '';
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: '文昌國小_跨文化共備草稿.txt'
+        });
+        showStatus(msgEl, '已產生並下載共備紀錄檔 (.txt)。');
+      } else {
+        copyToClipboard(content, msgEl);
+      }
+    }
+
+    function resetCoprepDraft(btn) {
+      const msgEl = getEl('draft-action-msg');
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '再按一次確認重設';
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="rotate-ccw" style="width: 16px; height: 16px;"></i> 重設為預設範例`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.innerHTML = `<i data-lucide="rotate-ccw" style="width: 16px; height: 16px;"></i> 重設為預設範例`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+      appState = Object.assign({}, APP_DEFAULTS, { pitfalls: [...APP_DEFAULTS.pitfalls] });
+      syncInputsFromState();
+      renderExamples();
+      setTshirtMode(appState.tshirtMode);
+      selectMeaning(appState.meaningFilter);
+      updateGoalAndDraft();
+      updateAiPrompt();
+      persistState();
+      showStatus(msgEl, '已還原為預設範例內容。');
+    }
+
+    function syncInputsFromState() {
+      const map = {
+        'goal-grade': appState.goalGrade,
+        'goal-tool': appState.goalTool,
+        'goal-context': appState.goalContext,
+        'goal-verb': appState.goalVerb,
+        'dim-cognitive': appState.dimCognitive,
+        'dim-skill': appState.dimSkill,
+        'dim-affective': appState.dimAffective,
+        'ai-grade': appState.aiGrade,
+        'ai-entry': appState.aiEntry,
+        'ai-concepts': appState.aiConcepts,
+        'grasps-note': appState.graspsNote,
+        'slot-padlet': appState.slotPadlet,
+        'slot-drive': appState.slotDrive,
+        'slot-sheet': appState.slotSheet,
+        'slot-form': appState.slotForm
+      };
+      Object.keys(map).forEach(function (id) {
+        const el = getEl(id);
+        if (el) el.value = map[id] || '';
+      });
+      [1, 2, 3].forEach(function (idx) {
+        const cb = getEl('check-' + idx);
+        const lbl = getEl('label-check-' + idx);
+        const checked = Boolean(appState.pitfalls[idx - 1]);
+        if (cb) cb.checked = checked;
+        if (lbl) lbl.classList.toggle('is-checked', checked);
+      });
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore transient host persistence errors silently
+        }
+      }
+    }
+
+    function setupScrollHighlight() {
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = ['step-1', 'step-2', 'step-3', 'step-4'].map(function (id) {
+        return getEl(id);
+      }).filter(Boolean);
+
+      if (!('IntersectionObserver' in window) || sections.length === 0) return;
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            const targetHref = '#' + entry.target.id;
+            navLinks.forEach(function (link) {
+              link.classList.toggle('is-active', link.getAttribute('href') === targetHref);
+            });
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 });
+
+      sections.forEach(function (sec) { observer.observe(sec); });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, APP_DEFAULTS, saved);
+            if (!Array.isArray(appState.pitfalls) || appState.pitfalls.length !== 3) {
+              appState.pitfalls = [false, false, false];
+            }
+          }
+        } catch (e) {
+          // Fallback to defaults
+        }
+      }
+
+      syncInputsFromState();
+      renderExamples();
+      renderTshirtPanel();
+      const btnCollage = getEl('btn-mode-collage');
+      const btnConcept = getEl('btn-mode-concept');
+      if (btnCollage) btnCollage.classList.toggle('is-active', appState.tshirtMode === 'collage');
+      if (btnConcept) btnConcept.classList.toggle('is-active', appState.tshirtMode === 'concept');
+
+      selectMeaning(appState.meaningFilter || 'all');
+      updateGoalAndDraft();
+      updateAiPrompt();
+      setupScrollHighlight();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
